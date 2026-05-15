@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    header {
+      background-color: #4caf50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      width: 100%;
+    }
+    .order-form {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 600px;
+    }
+    .order-form label {
+      display: block;
+      margin-top: 10px;
+      color: #333;
+    }
+    .order-form input[type="text"],
+    .order-form input[type="email"],
+    .order-form input[type="number"],
+    .order-form select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .order-form button {
+      width: 100%;
+      padding: 10px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .order-form button:hover {
+      background-color: #43a047;
+    }
+    .payment-options {
+      display: none;
+      margin-top: 10px;
+    }
+    .upi-id {
+      display: none;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Order Details</h2>
+  <h2>Order Details</h2>
+  <h2>Order Details</h2>
+  <h2>Order Details</h2>
+  <h2>Order Details</h2>
+  <header>Order Details</header>
+  <div class="order-form">
+    <form  action="connect.php" method="post">
+      <label for="fullname">Full Name:</label>
+      <input type="text" id="fullname" name="fullname" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="mobile">Mobile Number:</label>
+      <input type="number" id="mobile" name="mobile" required>
+
+      <label for="address">Address:</label>
+      <input type="text" id="address" name="address" required>
+
+      <label for="landmark">Landmark:</label>
+      <input type="text" id="landmark" name="landmark" required>
+
+      <label for="area">Area:</label>
+      <input type="text" id="area" name="area" required>
+
+      <label for="pincode">Pincode:</label>
+      <input type="number" id="pincode" name="pincode" required>
+
+      <label for="town">Town/City:</label>
+      <input type="text" id="town" name="town" required>
+
+      <label for="state">State:</label>
+      <input type="text" id="state" name="state" required>
+
+      <label>Product Name:</label><br>
+      <input type="text" id="productname name="productname" required><br><br>
+
+      <label for="quantity">Quantity:</label>
+      <input type="number" id="quantity" name="quantity" min="1" required>
+
+      <label for="payment">Payment Mode:</label>
+      <select id="payment" name="payment" required>
+        <option value="">Select Payment Mode</option>
+        <option value="online">Online Payment</option>
+        <option value="cod">Cash on Delivery</option>
+      </select>
+
+      <div class="payment-options" id="paymentOptions">
+        <label for="platform">Select Payment Platform:</label>
+        <select id="platform" name="platform">
+          <option value="">Select Platform</option>
+          <option value="phonepe">PhonePe</option>
+          <option value="gpay">GPay</option>
+          <option value="whatsapp">WhatsApp Pay</option>
+        </select>
+
+        <div class="upi-id" id="upiIdField">
+          <label for="upiId">Enter UPI ID:</label>
+          <input type="text" id="upiId" name="upiId" placeholder="example@upi">
+        </div>
+      </div>
+
+      <button type="submit">Place Order</button>
+    </form>
+  </div>
+
+  <script>
+    const paymentSelect = document.getElementById('payment');
+    const paymentOptions = document.getElementById('paymentOptions');
+    const platformSelect = document.getElementById('platform');
+    const upiIdField = document.getElementById('upiIdField');
+
+    paymentSelect.addEventListener('change', function() {
+      if (this.value === 'online') {
+        paymentOptions.style.display = 'block';
+      } else {
+        paymentOptions.style.display = 'none';
+        upiIdField.style.display = 'none';
+      }
+    });
+
+    platformSelect.addEventListener('change', function() {
+      if (['phonepe', 'gpay', 'whatsapp'].includes(this.value)) {
+        upiIdField.style.display = 'block';
+      } else {
+        upiIdField.style.display = 'none';
+      }
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const mobileNumber = document.getElementById('mobile').value;
+      alert('Your order has been placed successfully! A notification has been sent to ' + mobileNumber);
+
+      // Note: To send an actual SMS, integrate with an SMS API like Twilio or Nexmo here.
+    });
+  </script>
+</body>
+</html>
